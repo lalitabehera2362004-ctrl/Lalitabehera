@@ -1,0 +1,217 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#ffffff;--bg2:#f7f7f2;--bg3:#eeede8;
+--text:#111111;--text2:#555550;--text3:#999992;
+--accent:#7f77dd;--accentd:#534ab7;--accentbg:rgba(127,119,221,0.1);
+--card:#ffffff;--bdr:rgba(0,0,0,0.09);
+}
+.dk{
+--bg:#0d0d0d;--bg2:#161616;--bg3:#202020;
+--text:#f2f2f2;--text2:#aaaaaa;--text3:#666660;
+--accent:#afa9ec;--accentd:#cecbf6;--accentbg:rgba(175,169,236,0.13);
+--card:#161616;--bdr:rgba(255,255,255,0.09);
+}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:background .3s,color .3s}
+nav{background:var(--bg);border-bottom:.5px solid var(--bdr);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:54px;position:sticky;top:0;z-index:99;transition:background .3s}
+.logo{font-size:17px;font-weight:500;color:var(--accent);letter-spacing:.02em}
+.navr{display:flex;gap:1.2rem;align-items:center}
+.navr a{font-size:13px;color:var(--text2);text-decoration:none;cursor:pointer;transition:color .2s}
+.navr a:hover{color:var(--accent)}
+.tbtn{background:var(--bg3);border:.5px solid var(--bdr);border-radius:20px;padding:5px 14px;font-size:12px;color:var(--text2);cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s}
+.tbtn:hover{color:var(--text);border-color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:0 1.5rem}
+.hero{padding:5rem 0 4rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
+.htag{display:inline-block;background:var(--accentbg);color:var(--accentd);font-size:12px;padding:3px 12px;border-radius:20px;margin-bottom:.8rem}
+.dk .htag{color:var(--accentd)}
+h1{font-size:clamp(30px,5vw,46px);font-weight:500;line-height:1.15;margin-bottom:.8rem;color:var(--text)}
+.hero p{font-size:15px;color:var(--text2);max-width:440px;margin-bottom:1.5rem}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.bp{background:var(--accent);color:#fff;border:none;padding:9px 20px;border-radius:8px;font-size:13px;cursor:pointer;text-decoration:none;transition:background .2s}
+.bp:hover{background:var(--accentd)}
+.bs{background:transparent;color:var(--text);border:.5px solid var(--bdr);padding:9px 20px;border-radius:8px;font-size:13px;cursor:pointer;text-decoration:none;transition:all .2s}
+.bs:hover{background:var(--bg2)}
+.ava{width:130px;height:130px;border-radius:50%;background:var(--accentbg);border:.5px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:500;color:var(--accent);flex-shrink:0}
+sec{display:block;padding:3rem 0}
+.slabel{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--text3);margin-bottom:.4rem}
+.stitle{font-size:clamp(18px,3vw,24px);font-weight:500;color:var(--text);margin-bottom:1.75rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.card{background:var(--card);border:.5px solid var(--bdr);border-radius:12px;padding:1rem 1.1rem;transition:border-color .2s}
+.card:hover{border-color:var(--accent)}
+.cname{font-size:14px;font-weight:500;color:var(--text);margin-bottom:8px}
+.bar{height:3px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.fill{height:100%;background:var(--accent);border-radius:2px}
+.tl{position:relative;padding-left:1.4rem}
+.tl::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:.5px;background:var(--bdr)}
+.ti{position:relative;margin-bottom:1.8rem;padding-bottom:1.8rem;border-bottom:.5px solid var(--bdr)}
+.ti:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.tdot{position:absolute;left:-1.75rem;top:7px;width:9px;height:9px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.tdate{font-size:11px;color:var(--text3);margin-bottom:3px}
+.ttitle{font-size:15px;font-weight:500;color:var(--text)}
+.tsub{font-size:13px;color:var(--accent);margin-bottom:.4rem}
+.tbody{font-size:13px;color:var(--text2)}
+.igs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.ig{background:var(--card);border:.5px solid var(--bdr);border-radius:10px;padding:.9rem;text-align:center}
+.ig:hover{border-color:var(--accent)}
+.ign{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+.igl{font-size:11px;color:var(--text3)}
+.cbox{background:var(--bg2);border:.5px solid var(--bdr);border-radius:14px;padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.cdet{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.cico{width:30px;height:30px;background:var(--accentbg);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cico svg{width:13px;height:13px;stroke:var(--accent);fill:none;stroke-width:2}
+.ctxt{font-size:13px;color:var(--text2)}
+.cform{display:flex;flex-direction:column;gap:10px}
+.cform input,.cform textarea{background:var(--bg);border:.5px solid var(--bdr);border-radius:8px;padding:9px 13px;font-size:13px;color:var(--text);outline:none;font-family:inherit;resize:none;transition:border-color .2s}
+.cform input:focus,.cform textarea:focus{border-color:var(--accent)}
+.cform textarea{height:90px}
+.cdesc{font-size:14px;color:var(--text2);margin-bottom:1.2rem;line-height:1.7}
+footer{text-align:center;padding:2rem;font-size:12px;color:var(--text3);border-top:.5px solid var(--bdr);margin-top:1rem}
+.badge{display:inline-block;background:var(--accentbg);color:var(--accentd);font-size:11px;padding:2px 10px;border-radius:20px;margin-right:6px;margin-bottom:6px}
+.dk .badge{color:var(--accentd)}
+@media(max-width:560px){
+.hero{grid-template-columns:1fr}.ava{width:80px;height:80px;font-size:24px}
+.cbox{grid-template-columns:1fr}.navr a:not(:last-child){display:none}
+}
+</style>
+
+<nav>
+  <span class="logo">LB</span>
+  <div class="navr">
+    <a onclick="sc('about')">About</a>
+    <a onclick="sc('skills')">Skills</a>
+    <a onclick="sc('edu')">Education</a>
+    <a onclick="sc('contact')">Contact</a>
+    <button class="tbtn" onclick="tog()" id="tb">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      <span id="tl">Light</span>
+    </button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<sec id="about">
+  <div class="hero">
+    <div>
+      <div class="htag">MSc Physics · Odisha, India</div>
+      <h1>Lalita<br>Behera</h1>
+      <p>Physics postgraduate from MSCB University, Baripada. Passionate about science, research, and making a meaningful impact. Open to academic and professional opportunities.</p>
+      <div class="btns">
+        <a href="mailto:lalitabehera2362004@gmail.com" class="bp">Get in touch</a>
+        <a class="bs" onclick="sc('edu')">View education</a>
+      </div>
+    </div>
+    <div class="ava">LB</div>
+  </div>
+</sec>
+
+<sec id="skills">
+  <div class="slabel">What I bring</div>
+  <div class="stitle">Skills & strengths</div>
+  <div class="cards">
+    <div class="card">
+      <div class="cname">Physics fundamentals</div>
+      <div class="bar"><div class="fill" style="width:92%"></div></div>
+    </div>
+    <div class="card">
+      <div class="cname">Research & analysis</div>
+      <div class="bar"><div class="fill" style="width:85%"></div></div>
+    </div>
+    <div class="card">
+      <div class="cname">Problem solving</div>
+      <div class="bar"><div class="fill" style="width:88%"></div></div>
+    </div>
+    <div class="card">
+      <div class="cname">Scientific writing</div>
+      <div class="bar"><div class="fill" style="width:80%"></div></div>
+    </div>
+    <div class="card">
+      <div class="cname">Data interpretation</div>
+      <div class="bar"><div class="fill" style="width:78%"></div></div>
+    </div>
+    <div class="card">
+      <div class="cname">Critical thinking</div>
+      <div class="bar"><div class="fill" style="width:90%"></div></div>
+    </div>
+  </div>
+</sec>
+
+<sec id="edu">
+  <div class="slabel">Academic background</div>
+  <div class="stitle">Education</div>
+  <div class="tl">
+    <div class="ti">
+      <div class="tdot"></div>
+      <div class="tdate">Current</div>
+      <div class="ttitle">MSc in Physics</div>
+      <div class="tsub">MSCB University, Baripada, Odisha</div>
+      <div class="tbody">Pursuing a Master of Science in Physics. Developing advanced understanding of theoretical and applied physics concepts, mathematical methods, and scientific research methodology.</div>
+    </div>
+    <div class="ti">
+      <div class="tdot"></div>
+      <div class="tdate">Completed</div>
+      <div class="ttitle">BSc in Physics</div>
+      <div class="tsub">Odisha, India</div>
+      <div class="tbody">Bachelor-level foundation in physics, mathematics and science fundamentals prior to postgraduate studies.</div>
+    </div>
+  </div>
+</sec>
+
+<sec id="interests">
+  <div class="slabel">Areas of interest</div>
+  <div class="stitle">Subject interests</div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem">
+    <span class="badge">Quantum mechanics</span>
+    <span class="badge">Thermodynamics</span>
+    <span class="badge">Electromagnetism</span>
+    <span class="badge">Optics</span>
+    <span class="badge">Mathematical physics</span>
+    <span class="badge">Nuclear physics</span>
+    <span class="badge">Astrophysics</span>
+    <span class="badge">Statistical mechanics</span>
+  </div>
+</sec>
+
+<sec id="contact">
+  <div class="slabel">Let's connect</div>
+  <div class="stitle">Contact</div>
+  <div class="cbox">
+    <div>
+      <p class="cdesc">Open to academic collaborations, research opportunities, and professional roles. Feel free to reach out!</p>
+      <div class="cdet">
+        <div class="cico"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <span class="ctxt">lalitabehera2362004@gmail.com</span>
+      </div>
+      <div class="cdet">
+        <div class="cico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <span class="ctxt">Baleshwar, Odisha, India</span>
+      </div>
+      <div class="cdet">
+        <div class="cico"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg></div>
+        <span class="ctxt">MSCB University, Baripada</span>
+      </div>
+    </div>
+    <div class="cform">
+      <input type="text" placeholder="Your name" />
+      <input type="email" placeholder="Your email" />
+      <textarea placeholder="Your message..."></textarea>
+      <button class="bp" onclick="sendPrompt('Help me write a professional reply to a message received on Lalita Behera\'s portfolio contact form.')">Send message ↗</button>
+    </div>
+  </div>
+</sec>
+
+</div>
+
+<footer>Lalita Behera · Physics Postgraduate · Odisha, India · 2026</footer>
+
+<script>
+let dark=false;
+function tog(){
+  dark=!dark;
+  document.body.classList.toggle('dk',dark);
+  const ico=dark?'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>':'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>';
+  document.getElementById('tb').innerHTML=ico+'<span>'+(dark?'Light':'Dark')+'</span>';
+}
+function sc(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+</script>
